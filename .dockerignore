@@ -1,0 +1,33 @@
+# Files and folders that Docker should NOT copy into the image.
+# This keeps the image clean and small.
+
+# Python cache files — not needed inside the container
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Virtual environment — the container installs its own dependencies
+.venv/
+venv/
+env/
+
+# Jupyter checkpoint files — not needed inside the container
+.ipynb_checkpoints/
+
+# Git history — not needed inside the container
+.git/
+
+# VS Code settings — not needed inside the container
+.vscode/
+
+# Dev Container config — not needed inside the container
+.devcontainer/
+
+# CI config — not needed inside the container
+.github/
+
+# OS junk
+.DS_Store
+Thumbs.db
+

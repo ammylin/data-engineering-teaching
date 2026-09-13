@@ -1,0 +1,3 @@
+# This file marks the src/ directory as a Python package.
+# It allows the notebook to import functions with: from src.analysis import ...
+
