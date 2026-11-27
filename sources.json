@@ -1,0 +1,16 @@
+[
+  {
+    "module": "containerization",
+    "repository": "ammylin/IDS706-container-demo-wk5",
+    "source_url": "https://github.com/ammylin/IDS706-container-demo-wk5",
+    "imported_commit": "f7dacd681ab1ade56183965109114a230cc2eba5",
+    "history_preserved": true
+  },
+  {
+    "module": "data-quality",
+    "repository": "ammylin/ids706-data-quality-discussion",
+    "source_url": "https://github.com/ammylin/ids706-data-quality-discussion",
+    "imported_commit": "f8e35f9c25a79e06133b31413892fd3d192bd96a",
+    "history_preserved": true
+  }
+]

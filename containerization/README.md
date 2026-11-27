@@ -1,8 +1,7 @@
 # US City Weather Analysis
 
-[![CI](https://github.com/YOUR_USERNAME/IDS706-container-demo-wk5/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USERNAME/IDS706-container-demo-wk5/actions/workflows/ci.yml)
+[![CI](https://github.com/ammylin/data-engineering-teaching/actions/workflows/checks.yml/badge.svg)](https://github.com/ammylin/data-engineering-teaching/actions/workflows/checks.yml)
 
-> **Note:** Replace `YOUR_USERNAME` in the badge URL above with your actual GitHub username after pushing this repository.
 
 A beginner-friendly data-analysis project for **IDS 706 — Data Engineering**.
 This repository demonstrates how to take a Python analysis project and make it
@@ -37,7 +36,7 @@ See the full analysis in [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb).
 ## Repository Structure
 
 ```
-IDS706-container-demo-wk5/
+containerization/
 │
 ├── .devcontainer/
 │   └── devcontainer.json    ← VS Code Dev Container configuration
@@ -79,8 +78,8 @@ IDS706-container-demo-wk5/
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/IDS706-container-demo-wk5.git
-cd IDS706-container-demo-wk5
+git clone https://github.com/ammylin/data-engineering-teaching.git
+cd data-engineering-teaching/containerization
 ```
 
 ---
@@ -346,7 +345,7 @@ If all checks pass → green ✓ on GitHub.
 
 ### What does this project's workflow do?
 
-The workflow file is at [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+The original standalone workflow example is at [`.github/workflows/ci.yml`](.github/workflows/ci.yml). The active collection workflow is [`../.github/workflows/checks.yml`](../.github/workflows/checks.yml); it runs this module from `containerization/`.
 
 Every time you push code or open a pull request, GitHub:
 
@@ -394,8 +393,8 @@ Step-by-step instructions for someone who has never seen this project:
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/YOUR_USERNAME/IDS706-container-demo-wk5.git
-cd IDS706-container-demo-wk5
+git clone https://github.com/ammylin/data-engineering-teaching.git
+cd data-engineering-teaching/containerization
 
 # 2. Install dependencies
 pip install -r requirements.txt
@@ -507,3 +506,7 @@ GitHub Actions
 ## License
 
 This project is released under the MIT License and is intended for educational use.
+
+The commands above run from `containerization/`. To use its Dev Container, open this module folder in VS Code before choosing Reopen in Container. The collection workflow lives at the repository root.
+
+[All teaching modules](../README.md) · [Source and license](../CREDITS.md)
