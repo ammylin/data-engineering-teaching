@@ -1,0 +1,33 @@
+# compose.yaml — Docker Compose configuration
+#
+# What is Docker Compose?
+#   Docker Compose is a tool for defining and running one or more containers
+#   using a single YAML file. Instead of typing a long "docker run" command
+#   every time, you write the configuration once and use:
+#
+#     docker compose up    ← build (if needed) and start the container(s)
+#     docker compose down  ← stop and remove the container(s)
+#
+# Why YAML?
+#   YAML is a human-readable format for configuration files. It uses
+#   indentation to show structure, which makes it easy to read.
+#
+# This project has a single service called "analysis".
+# A service is a named container with a specific configuration.
+
+services:
+  analysis:
+    # Build the image using the Dockerfile in the current directory.
+    build: .
+
+    # Name the image so it is easy to identify.
+    image: data-analysis-demo
+
+    # Mount the local data/ folder into the container so the container always
+    # uses the CSV file from your local machine — no need to rebuild the image
+    # just to update the data file.
+    volumes:
+      - ./data:/app/data
+    # The default command from the Dockerfile (python src/analysis.py) runs
+    # automatically. You can override it here if you want a different command.
+

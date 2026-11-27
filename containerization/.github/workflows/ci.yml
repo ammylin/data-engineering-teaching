@@ -1,0 +1,63 @@
+# GitHub Actions CI Workflow
+#
+# What is CI (Continuous Integration)?
+#   CI means that every time you push code to GitHub, an automated system
+#   runs a series of checks to make sure nothing is broken and the code
+#   meets quality standards. If a check fails, you see a red ✗ on GitHub.
+#   If all checks pass, you see a green ✓.
+#
+# What does this workflow do?
+#   1. Triggers on every push and every pull request.
+#   2. Checks out your code.
+#   3. Installs Python.
+#   4. Installs project dependencies.
+#   5. Runs Black in --check mode (does not modify files; fails if anything
+#      would need reformatting — useful in CI so the workflow does not
+#      accidentally commit changes).
+#   6. Runs Flake8 to lint the code.
+#
+# Note: In CI we use "black --check src/" instead of "black src/".
+#   - "black src/"         → rewrites files to fix formatting (use locally)
+#   - "black --check src/" → only checks; exits with error if formatting
+#                            is wrong (use in CI so the workflow fails loudly)
+#
+# How to find this on GitHub:
+#   Go to your repository → click "Actions" tab → click the workflow name.
+
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+jobs:
+  quality-checks:
+    name: Format & Lint
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Download the repository code into the runner.
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # Step 2: Install Python 3.12.
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Step 3: Install all project dependencies (including Black and Flake8).
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # Step 4: Check formatting with Black.
+      # --check means "fail if any file would be reformatted".
+      - name: Check formatting (Black)
+        run: black --check src/
+
+      # Step 5: Lint with Flake8.
+      - name: Lint (Flake8)
+        run: flake8 src/
+

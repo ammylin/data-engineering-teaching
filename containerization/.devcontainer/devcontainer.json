@@ -1,0 +1,45 @@
+{
+  // What is a Dev Container?
+  // A Dev Container is a full development environment that runs inside a
+  // Docker container and is integrated with VS Code. Instead of installing
+  // Python, libraries, and tools on your local machine, everything lives
+  // inside the container. VS Code connects to the container and you develop
+  // as if everything were running locally.
+  //
+  // Important distinction:
+  //   Docker     = the container technology (the engine)
+  //   Dev Container = a development environment that USES Docker,
+  //                   integrated with VS Code
+  //
+  // The Dev Container is configured by this file (devcontainer.json).
+  // VS Code reads this file and builds / starts the container automatically.
+  "name": "US City Weather Analysis",
+  // Use the same Dockerfile that runs the project.
+  // VS Code will build this image and open a terminal inside the container.
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+  // VS Code extensions to install automatically inside the container.
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python", // Python language support
+        "ms-toolsai.jupyter", // Jupyter notebook support
+        "ms-python.black-formatter", // Black formatting integration
+        "ms-python.flake8" // Flake8 linting integration
+      ],
+      "settings": {
+        // Automatically format Python files with Black on save.
+        "editor.formatOnSave": true,
+        "[python]": {
+          "editor.defaultFormatter": "ms-python.black-formatter"
+        }
+      }
+    }
+  },
+  // After the container starts, install dependencies.
+  // (They are already installed during the Docker build, but this ensures
+  //  the Dev Container is always up to date.)
+  "postCreateCommand": "pip install -r requirements.txt"
+}
